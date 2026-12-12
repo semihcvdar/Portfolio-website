@@ -12,6 +12,17 @@ import { useSiteTranslations } from "@/lib/use-site-translations";
 import { usePortfolio } from "@/context/portfolio-context";
 import { DEFAULT_PROFILE_IMAGE_URL } from "@/lib/default-profile-image";
 
+const BIRTH_DATE = { year: 2005, month: 1, day: 24 };
+
+function ageInYears(now: Date) {
+  let age = now.getFullYear() - BIRTH_DATE.year;
+  const birthdayPassed =
+    now.getMonth() > BIRTH_DATE.month ||
+    (now.getMonth() === BIRTH_DATE.month && now.getDate() >= BIRTH_DATE.day);
+  if (!birthdayPassed) age -= 1;
+  return age;
+}
+
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.5);
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
@@ -20,6 +31,7 @@ export default function Intro() {
   const profileSrc = data.profileImageUrl?.trim() || DEFAULT_PROFILE_IMAGE_URL;
   const profileRemote = /^https?:\/\//i.test(profileSrc);
   const greeting = t.introTitle.replace(/Semih\.?/, "").trim();
+  const age = ageInYears(new Date());
 
   const renderDescription = (text: string) => {
     const parts = text.split(/\*\*(.*?)\*\*/);
@@ -51,11 +63,8 @@ export default function Intro() {
   );
 
   return (
-    <section
-      ref={ref}
-      id="home"
-      className="grid scroll-mt-28 items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24"
-    >
+    <section ref={ref} id="home" className="scroll-mt-28 py-16 lg:py-24">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
       <div className="order-2 lg:order-1">
         <motion.p
           className="mb-4 text-sm text-gray-600 dark:text-white/70"
@@ -135,6 +144,22 @@ export default function Intro() {
           </div>
         </div>
       </motion.div>
+      </div>
+
+      <dl className="mt-16 flex flex-wrap gap-x-16 gap-y-8">
+        <div className="flex items-center gap-3">
+          <dt className="sr-only">{t.ageLabel}</dt>
+          <dd className="text-5xl font-semibold tracking-tight text-gray-950 dark:text-white" suppressHydrationWarning>
+            {age}
+          </dd>
+          <dd className="max-w-[7rem] text-sm leading-5 text-gray-500 dark:text-white/55">{t.ageLabel}</dd>
+        </div>
+        <div className="flex items-center gap-3">
+          <dt className="sr-only">{t.experienceYearsLabel}</dt>
+          <dd className="text-5xl font-semibold tracking-tight text-gray-950 dark:text-white">1+</dd>
+          <dd className="max-w-[8rem] text-sm leading-5 text-gray-500 dark:text-white/55">{t.experienceYearsLabel}</dd>
+        </div>
+      </dl>
     </section>
   );
 }

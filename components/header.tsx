@@ -14,7 +14,7 @@ export default function Header() {
   const t = useSiteTranslations();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-[#f6f7fb]/80 backdrop-blur-md dark:border-white/10 dark:bg-[#0f0e1a]/80">
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-[#f6f7fb]/75 backdrop-blur-md dark:border-white/10 dark:bg-[#0b0a14]/45">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4">
         <a href="#home" className="shrink-0 text-xl font-medium tracking-tight text-gray-950 dark:text-white">
           Semih<span className="text-[#00a86b] dark:text-[#00ff99]">.</span>
