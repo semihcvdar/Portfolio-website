@@ -38,13 +38,3 @@ export const event = ({
     });
   }
 };
-
-// CV Download tracking
-export const trackCVDownload = (cvType: 'turkish' | 'english') => {
-  event({
-    action: 'download_cv',
-    category: 'CV',
-    label: cvType,
-    value: 1,
-  });
-};

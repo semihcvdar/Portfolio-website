@@ -24,8 +24,8 @@ export default function Header() {
 
     <nav className="flex fixed top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 sm:top-[1.7rem] sm:h-[initial] sm:py-0 z-[9999]"
     style={{ zIndex: 9999 }}>
-      <ul className="flex w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.7rem] font-medium text-gray-500 
-      sm:w-[initial] sm:flex-nowrap sm:gap-3 sm:text-[0.8rem] dark:text-gray-400">
+      <ul className="flex w-[calc(100vw-1.5rem)] max-w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.7rem] font-medium text-gray-500 
+      sm:w-[initial] sm:max-w-none sm:flex-nowrap sm:gap-3 sm:text-[0.8rem] dark:text-gray-400">
         {
           links.map(link => (
             <motion.li 
@@ -52,7 +52,7 @@ export default function Header() {
                 </span>
 
                 {
-                  link.name === activeSection && (<motion.span className="bg-gray-100 rounded-full absolute inset-0 -z-10 dark:bg-gray-800"
+                  link.name === activeSection && (<motion.span className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-100 to-fuchsia-100 dark:from-violet-900/70 dark:to-fuchsia-900/50"
                   layoutId="activeSection"
                   transition={{
                     type: "spring",

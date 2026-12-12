@@ -5,20 +5,16 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
-import { useLanguage } from "@/context/language-context";
 import { useSiteTranslations } from "@/lib/use-site-translations";
-import { trackCVDownload } from "@/lib/gtag";
 import { usePortfolio } from "@/context/portfolio-context";
 import { DEFAULT_PROFILE_IMAGE_URL } from "@/lib/default-profile-image";
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.5);
   const {setActiveSection, setTimeOfLastClick} = useActiveSectionContext();
-  const { language } = useLanguage();
   const t = useSiteTranslations();
   const { data } = usePortfolio();
   const profileSrc = data.profileImageUrl?.trim() || DEFAULT_PROFILE_IMAGE_URL;
@@ -61,6 +57,7 @@ export default function Intro() {
     >
       <div className="flex items-center justify-center">
         <div className="relative">
+          <div className="absolute -inset-3 -z-10 rounded-full bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-cyan-400 opacity-70 blur-2xl" />
           <motion.div
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -69,6 +66,7 @@ export default function Intro() {
               stiffness: 125,
               duration: 0.7,
             }}
+            className="rounded-full bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-cyan-400 p-[3px] shadow-xl shadow-fuchsia-500/30"
           >
             {profileRemote ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -77,7 +75,7 @@ export default function Intro() {
                 alt={t.introTitle}
                 width={192}
                 height={192}
-                className="h-28 w-28 rounded-full object-cover border-[0.25rem] border-white shadow-xl dark:border-gray-500"
+                className="h-32 w-32 rounded-full object-cover border-[0.2rem] border-white dark:border-gray-900 sm:h-36 sm:w-36"
               />
             ) : (
               <Image
@@ -87,7 +85,7 @@ export default function Intro() {
                 height={192}
                 quality={95}
                 priority
-                className="h-28 w-28 rounded-full object-cover border-[0.25rem] border-white shadow-xl dark:border-gray-500"
+                className="h-32 w-32 rounded-full object-cover border-[0.2rem] border-white dark:border-gray-900 sm:h-36 sm:w-36"
               />
             )}
           </motion.div>
@@ -108,8 +106,8 @@ export default function Intro() {
         </div>
       </div>
 
-      <motion.h1
-        className="mb-10 mt-4 px-4 text-xl font-medium !leading-[1.5] sm:text-3xl max-w-[65rem] mx-auto"
+      <motion.div
+        className="mb-10 mt-6 px-4 max-w-[46rem] mx-auto"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ 
@@ -117,11 +115,16 @@ export default function Intro() {
           ease: "easeOut"
         }}
       >
-        <span className="font-bold">{t.introTitle}</span> {renderDescription(t.introDescription)}
-      </motion.h1>
+        <h1 className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-6xl dark:from-violet-300 dark:via-fuchsia-300 dark:to-cyan-300">
+          {t.introTitle}
+        </h1>
+        <p className="mt-5 text-lg font-medium !leading-[1.7] text-gray-700 sm:text-xl dark:text-white/80">
+          {renderDescription(t.introDescription)}
+        </p>
+      </motion.div>
 
       <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-base font-medium"
+        className="flex w-full max-w-md flex-col items-center justify-center gap-3 px-4 text-base font-medium sm:max-w-none sm:flex-row"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ 
@@ -131,6 +134,7 @@ export default function Intro() {
         }}
       >
         <motion.div
+          className="w-full sm:w-auto"
           variants={buttonVariants}
           initial="initial"
           animate="animate"
@@ -139,7 +143,7 @@ export default function Intro() {
         >
           <Link
             href="#contact"
-            className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-950 active:scale-105 transition dark:bg-gray-800 dark:hover:bg-gray-700"
+            className="group flex w-full items-center justify-center gap-2 rounded-full bg-fuchsia-600 bg-gradient-to-r from-violet-600 to-fuchsia-600 px-7 py-3 text-white shadow-lg shadow-fuchsia-500/30 outline-none transition hover:scale-105 hover:shadow-fuchsia-500/50 focus:scale-105 active:scale-100 sm:w-auto"
             onClick={() => {
               setActiveSection("Contact");
               setTimeOfLastClick(Date.now());
@@ -150,6 +154,7 @@ export default function Intro() {
           </Link>
         </motion.div>
 
+        <div className="flex items-center gap-2">
         <motion.div
           variants={buttonVariants}
           initial="initial"
@@ -158,17 +163,13 @@ export default function Intro() {
           custom={1}
         >
           <a
-            className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/90 dark:hover:text-white"
-            href={t.cvFile}
-            download
-            onClick={() => {
-              // Track CV download based on language
-              const cvType = language === 'tr' ? 'turkish' : 'english';
-              trackCVDownload(cvType);
-            }}
+            className="flex h-12 w-12 items-center justify-center rounded-full borderBlack bg-white text-[#0a66c2] transition hover:scale-[1.15] hover:text-[#004182] focus:scale-[1.15] active:scale-105 cursor-pointer dark:bg-white/10 dark:text-sky-300 dark:hover:text-sky-200"
+            href="https://www.linkedin.com/in/semihcvdr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
           >
-            {t.downloadCV}{" "}
-            <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />
+            <BsLinkedin />
           </a>
         </motion.div>
 
@@ -180,31 +181,16 @@ export default function Intro() {
           custom={2}
         >
           <a
-            className="bg-white  p-4 text-gray-700 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/90 dark:hover:text-white"
-            href="https://www.linkedin.com/in/semihcvdr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BsLinkedin />
-          </a>
-        </motion.div>
-
-        <motion.div
-          variants={buttonVariants}
-          initial="initial"
-          animate="animate"
-          whileHover="hover"
-          custom={3}
-        >
-          <a
-            className="bg-white  p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/90 dark:hover:text-white"
+            className="flex h-12 w-12 items-center justify-center rounded-full borderBlack bg-white text-[1.35rem] text-gray-800 transition hover:scale-[1.15] hover:text-gray-950 focus:scale-[1.15] active:scale-105 cursor-pointer dark:bg-white/10 dark:text-white/90 dark:hover:text-white"
             href="https://github.com/semihcvdar"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
           >
             <FaGithubSquare />
           </a>
         </motion.div>
+        </div>
       </motion.div>
     </section>
   );

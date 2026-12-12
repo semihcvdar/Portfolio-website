@@ -5,10 +5,36 @@
 html{
     --line-color: #e5e7eb;
     overscroll-behavior: none;
+    overflow-x: hidden;
 }
 
 html.dark {
     --line-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes blob-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(1.5rem, 1.25rem, 0) scale(1.06); }
+}
+
+.bg-blob {
+    animation: blob-drift 18s ease-in-out infinite;
+}
+
+.bg-blob-delay {
+    animation-delay: -7s;
+}
+
+.bg-blob-slow {
+    animation: blob-drift 24s ease-in-out infinite;
+    animation-delay: -4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-blob,
+    .bg-blob-slow {
+        animation: none;
+    }
 }
 
 .borderBlack {
@@ -20,9 +46,14 @@ html.dark {
 }
 
 /* Dark mode için vertical timeline stilleri */
+.vertical-timeline-element-content {
+    border-top: 3px solid #d946ef !important;
+}
+
 .dark .vertical-timeline-element-content {
     background: rgba(255, 255, 255, 0.1) !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-top: 3px solid #e879f9 !important;
     color: white !important;
 }
 

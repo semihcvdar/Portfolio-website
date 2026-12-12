@@ -51,7 +51,7 @@ export default function Skills() {
             {
               skillsData.map((skill, index) => (
                 <motion.li
-                  className="bg-white borderBlack rounded-xl px-5 py-3 dark:bg-white/10 dark:text-white/80 dark:border-white/20 hover:scale-110 transition-transform cursor-pointer"
+                  className="cursor-pointer rounded-xl border border-violet-200/80 bg-white px-5 py-3 shadow-sm transition hover:border-fuchsia-300 hover:bg-gradient-to-br hover:from-white hover:to-fuchsia-50 hover:shadow-lg hover:shadow-fuchsia-500/20 dark:border-white/15 dark:bg-white/10 dark:text-white/80 dark:hover:border-fuchsia-300/40 dark:hover:from-white/10 dark:hover:to-fuchsia-500/10"
                   key={index}
                   variants={fadeInAnimationVariants}
                     initial="initial"

@@ -36,7 +36,7 @@ export default function Project({ title, description, tags, imageUrl, link }: Pr
       }}
     >
       <section
-        className="group bg-gray-100 max-w-[50rem] border border-black/5 rounded-lg overflow-hidden sm:pr-8 relative sm:min-h-[22rem] mb-3 sm:mb-8 last:mb-0 even:pl-8 hover:bg-gray-200 transition dark:bg-white/10 dark:border-white/20 dark:hover:bg-white/20"
+        className="group relative mb-3 max-w-[50rem] overflow-hidden rounded-lg border border-black/5 bg-gray-100 shadow-lg shadow-violet-500/10 even:pl-8 hover:bg-gray-200 sm:mb-8 sm:min-h-[22rem] sm:pr-8 last:mb-0 before:absolute before:inset-x-0 before:top-0 before:z-20 before:h-1 before:bg-gradient-to-r before:from-violet-500 before:via-fuchsia-500 before:to-cyan-400 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20"
       >
         <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[65%] flex flex-col h-full group-even:ml-[18rem] relative z-10 text-left">
           <h3 className="text-2xl font-semibold dark:text-white text-left">{title}</h3>

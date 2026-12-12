@@ -75,7 +75,7 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.2 }}
         >
             {t.contactDescription}{" "}
-           <a className="underline" href="mailto:semih.cvdar@gmail.com">
+           <a className="font-semibold text-fuchsia-600 underline decoration-fuchsia-400/70 underline-offset-4 dark:text-fuchsia-300" href="mailto:semih.cvdar@gmail.com">
             semih.cvdar@gmail.com</a> {" "}
             {t.contactOr}
         </motion.p>
@@ -86,7 +86,7 @@ export default function Contact() {
                     <motion.form 
                         ref={formRef}
                         key="contact-form"
-                        className="flex flex-col gap-4"
+                        className="flex flex-col gap-4 rounded-2xl border border-white/70 bg-white/70 p-5 shadow-xl shadow-violet-500/10 backdrop-blur-sm dark:border-white/10 dark:bg-white/5 sm:p-6"
                         variants={formVariants}
                         initial="initial"
                         animate="animate"
@@ -130,7 +130,7 @@ export default function Contact() {
                         }}
                     >
                         <motion.input 
-                            className="h-14 px-4 rounded-lg borderBlack dark:bg-white/10 dark:text-white dark:placeholder:text-white/60"
+                            className="h-14 rounded-lg borderBlack bg-white px-4 dark:bg-white/10 dark:text-white dark:placeholder:text-white/60"
                             name="senderEmail"
                             type="email"
                             required
@@ -140,7 +140,7 @@ export default function Contact() {
                             custom={0}
                         />
                         <motion.textarea 
-                            className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white/10 dark:text-white dark:placeholder:text-white/60"
+                            className="my-3 h-52 rounded-lg borderBlack bg-white p-4 dark:bg-white/10 dark:text-white dark:placeholder:text-white/60"
                             name="message"
                             placeholder={t.messagePlaceholder}
                             required

@@ -52,13 +52,15 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}>
+      <body className={`${inter.className} relative overflow-x-hidden bg-gray-50 pt-28 text-gray-950 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90 sm:pt-36`}>
         <div
-          className="bg-[#fbe2e3] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem]
-          sm:w-[68.75rem] dark:bg-[#946263]"></div>
+          className="bg-blob pointer-events-none absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full bg-[#ff8fab] blur-[7rem]
+          sm:w-[68.75rem] dark:bg-[#be185d]"></div>
 
-        <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem]
-          sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#676394]"></div>
+        <div className="bg-blob bg-blob-delay pointer-events-none absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full bg-[#a78bfa] blur-[7rem]
+          sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#6d28d9]"></div>
+
+        <div className="bg-blob-slow pointer-events-none absolute top-[32rem] -z-10 right-[-12rem] h-[24rem] w-[24rem] rounded-full bg-[#2dd4bf] opacity-80 blur-[7rem] dark:bg-[#0f766e]"></div>
 
         <LanguageContextProvider>
           <PortfolioProvider>
