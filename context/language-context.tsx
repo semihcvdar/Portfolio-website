@@ -7,6 +7,7 @@ type Language = "en" | "tr";
 type LanguageContextType = {
   language: Language;
   toggleLanguage: () => void;
+  selectLanguage: (next: Language) => void;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -18,18 +19,15 @@ export function LanguageContextProvider({
 }) {
   const [language, setLanguage] = useState<Language>("en");
 
-  const toggleLanguage = () => {
-    if (language === "en") {
-      setLanguage("tr");
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem("language", "tr");
-      }
-    } else {
-      setLanguage("en");
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem("language", "en");
-      }
+  const selectLanguage = (next: Language) => {
+    setLanguage(next);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("language", next);
     }
+  };
+
+  const toggleLanguage = () => {
+    selectLanguage(language === "en" ? "tr" : "en");
   };
 
   useEffect(() => {
@@ -46,6 +44,7 @@ export function LanguageContextProvider({
       value={{
         language,
         toggleLanguage,
+        selectLanguage,
       }}
     >
       {children}
