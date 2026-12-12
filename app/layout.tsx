@@ -50,7 +50,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="site-grid relative overflow-x-clip bg-[#f6f7fb] text-gray-950 dark:bg-[#0f0e1a] dark:text-white">
+      <body className="site-grid relative overflow-x-clip bg-[#f6f7fb] text-gray-950 dark:bg-[#07060e] dark:text-white">
         <LanguageContextProvider>
           <PortfolioProvider>
           <ThemeContextProvider>

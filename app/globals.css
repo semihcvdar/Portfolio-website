@@ -30,12 +30,10 @@ html.dark {
 }
 
 .dark .site-grid {
-    background-color: #0b0a14;
+    background-color: #07060e;
     background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        radial-gradient(ellipse 95% 130% at 0% 42%, rgba(170, 210, 255, 0.34), rgba(80, 120, 180, 0.12) 38%, transparent 72%),
-        radial-gradient(ellipse 55% 80% at 12% 80%, rgba(0, 255, 153, 0.1), transparent 62%),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.07), transparent 62%);
-    background-size: 84px 84px, 84px 84px, auto, auto, auto;
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse 78% 58% at -2% -4%, rgba(186, 214, 242, 0.32), rgba(78, 108, 158, 0.12) 42%, transparent 70%);
+    background-size: 84px 84px, 84px 84px, auto;
 }
