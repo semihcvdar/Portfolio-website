@@ -30,7 +30,7 @@ export default function Intro() {
   const { data } = usePortfolio();
   const profileSrc = data.profileImageUrl?.trim() || DEFAULT_PROFILE_IMAGE_URL;
   const profileRemote = /^https?:\/\//i.test(profileSrc);
-  const greeting = t.introTitle.replace(/Semih\.?/, "").trim();
+  const greeting = t.introTitle.replace(t.introName, "").trim();
   const age = ageInYears(new Date());
 
   const photo = profileRemote ? (
@@ -64,13 +64,13 @@ export default function Intro() {
           {t.roleLabel}
         </motion.p>
         <motion.h1
-          className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+          className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
         >
           <span className="block text-gray-950 dark:text-white">{greeting}</span>
-          <span className="block text-[#00a86b] dark:text-[#00ff99]">Semih.</span>
+          <span className="block text-[#00a86b] dark:text-[#00ff99]">{t.introName}</span>
         </motion.h1>
         <motion.div
           className="mt-6 space-y-1 text-base leading-7 text-gray-600 dark:text-white/70"
