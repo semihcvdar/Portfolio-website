@@ -7,6 +7,7 @@ import { LanguageContextProvider } from "@/context/language-context";
 import { PortfolioProvider } from "@/context/portfolio-context";
 import { Toaster } from 'react-hot-toast';
 import Footer from "@/components/footer";
+import ThemeToggle from "@/components/theme-toggle";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 
@@ -58,6 +59,7 @@ export default function RootLayout({
               <Header/>
               {children}
               <Footer />
+              <ThemeToggle />
               <Toaster position="top-right" /> 
               <SpeedInsights />
    

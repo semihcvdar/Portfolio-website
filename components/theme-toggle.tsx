@@ -8,7 +8,7 @@ export default function ThemeToggle() {
 
   return (
     <button
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-gray-800 transition hover:border-[#00a86b] hover:text-[#00a86b] dark:border-white/15 dark:text-white dark:hover:border-[#00ff99] dark:hover:text-[#00ff99]"
+      className="fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/90 text-gray-800 shadow-lg backdrop-blur transition hover:border-[#00a86b] hover:text-[#00a86b] dark:border-white/15 dark:bg-[#14141c]/90 dark:text-white dark:hover:border-[#00ff99] dark:hover:text-[#00ff99]"
       onClick={toggleTheme}
       aria-label={theme === "light" ? "Dark mode" : "Light mode"}
     >
