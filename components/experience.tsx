@@ -18,11 +18,6 @@ function splitRole(title: string) {
   return { role: title.slice(0, marker), company: title.slice(marker + 3) };
 }
 
-function dateEdges(date: string) {
-  const [start, end] = date.split(" - ");
-  return { start: start?.trim() ?? date, end: (end ?? start)?.trim() ?? date };
-}
-
 function groupExperiences(items: ExperienceItemJson[]) {
   const groups: ExperienceItemJson[][] = [];
   for (const item of items) {
@@ -53,7 +48,6 @@ export default function Experience() {
           const newest = group[0];
           const oldest = group[group.length - 1];
           const company = splitRole(newest.title).company;
-          const span = `${dateEdges(oldest.date).start} - ${dateEdges(newest.date).end}`;
 
           return (
             <li
@@ -85,7 +79,6 @@ export default function Experience() {
                     {newest.location ? (
                       <p className="mt-1 text-sm text-gray-500 dark:text-white/50">{newest.location}</p>
                     ) : null}
-                    <p className="mt-1 text-sm text-[#00a86b] dark:text-[#00ff99]">{span}</p>
                     <div className="mt-5">
                       {group.map((step, stepIndex) => (
                         <div key={`${step.title}-${step.date}`} className={stepIndex > 0 ? "mt-6 border-t border-black/10 pt-6 dark:border-white/10" : undefined}>
