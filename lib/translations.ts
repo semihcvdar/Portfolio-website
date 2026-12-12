@@ -10,8 +10,8 @@ export const translations = {
 
     // Intro Section
     roleLabel: "IT Support & Software",
-    introTitle: "Hello, I'm Semih Cavdar.",
-    introName: "Semih Cavdar.",
+    introTitle: "Hello, I'm Semih Cavdar",
+    introName: "Semih Cavdar",
     introRole: "IT Assistant Specialist, Seft Engineering",
     introLocation: "Istanbul, Turkey",
 
@@ -64,8 +64,8 @@ export const translations = {
 
     // Intro Section
     roleLabel: "BT Destek ve Yazılım",
-    introTitle: "Merhaba, ben Semih Cavdar.",
-    introName: "Semih Cavdar.",
+    introTitle: "Merhaba, ben Semih Cavdar",
+    introName: "Semih Cavdar",
     introRole: "BT Uzman Yardımcısı, Seft Engineering",
     introLocation: "İstanbul, Türkiye",
     contactMe: "Benimle iletişime geçin",
