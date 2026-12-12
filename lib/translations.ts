@@ -16,6 +16,13 @@ export const translations = {
     contactMe: "Contact me here",
     ageLabel: "Age",
     experienceYearsLabel: "Years of experience",
+    educationTitle: "Education",
+    edu1Title: "High school",
+    edu1Date: "2019 - 2023",
+    edu1Text: "Pendik Türk Telekom Vocational High School, Information Technologies",
+    edu2Title: "Computer Programming",
+    edu2Date: "2023 - 2025",
+    edu2Text: "Trakya University. Graduation project: TuChat, a real-time messaging application.",
 
     // About Section
     aboutTitle: "About Me",
@@ -60,6 +67,13 @@ export const translations = {
     contactMe: "Benimle iletişime geçin",
     ageLabel: "Yaş",
     experienceYearsLabel: "Yıllık deneyim",
+    educationTitle: "Eğitim",
+    edu1Title: "Lise",
+    edu1Date: "2019 - 2023",
+    edu1Text: "Pendik Türk Telekom Meslek Lisesi, Bilişim",
+    edu2Title: "Bilgisayar Programcılığı",
+    edu2Date: "2023 - 2025",
+    edu2Text: "Trakya Üniversitesi. Bitirme projesi: gerçek zamanlı mesajlaşma uygulaması TuChat.",
 
     // About Section
     aboutTitle: "Hakkımda",
