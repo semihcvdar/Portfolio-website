@@ -54,7 +54,6 @@ export default function Experience() {
           const oldest = group[group.length - 1];
           const company = splitRole(newest.title).company;
           const span = `${dateEdges(oldest.date).start} - ${dateEdges(newest.date).end}`;
-          const steps = [...group].reverse();
 
           return (
             <li
@@ -73,7 +72,7 @@ export default function Experience() {
                 <span className="relative z-10 mt-1.5 h-3.5 w-3.5 rounded-full border-2 border-neutral-400 bg-[#f6f7fb] dark:border-white/50 dark:bg-[#0f0e1a]" />
               </div>
               <div className="min-w-0 text-left">
-                {steps.length === 1 ? (
+                {group.length === 1 ? (
                   <RoleBlock
                     title={newest.title}
                     location={newest.location}
@@ -88,15 +87,8 @@ export default function Experience() {
                     ) : null}
                     <p className="mt-1 text-sm text-[#00a86b] dark:text-[#00ff99]">{span}</p>
                     <div className="mt-5">
-                      {steps.map((step, stepIndex) => (
-                        <div key={`${step.title}-${step.date}`}>
-                          {stepIndex > 0 ? (
-                            <div className="my-4 flex items-center gap-3 text-sm text-[#00a86b] dark:text-[#00ff99]">
-                              <span className="h-px flex-1 bg-[#00a86b]/30 dark:bg-[#00ff99]/30" />
-                              <span>{t.promotionLabel}</span>
-                              <span className="h-px flex-1 bg-[#00a86b]/30 dark:bg-[#00ff99]/30" />
-                            </div>
-                          ) : null}
+                      {group.map((step, stepIndex) => (
+                        <div key={`${step.title}-${step.date}`} className={stepIndex > 0 ? "mt-6 border-t border-black/10 pt-6 dark:border-white/10" : undefined}>
                           <h4 className="font-semibold text-gray-950 dark:text-white">
                             {splitRole(step.title).role}
                           </h4>
