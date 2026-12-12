@@ -20,3 +20,5 @@ export const links = [
     hash: "#contact",
   },
 ] as const;
+
+export const navLinks = links.filter((link) => link.name !== "Home");

@@ -1,6 +1,6 @@
 "use client";
 
-import { links } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 import { useSiteTranslations } from "@/lib/use-site-translations";
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
           Semih<span className="text-[#00a86b] dark:text-[#00ff99]">.</span>
         </p>
         <nav className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-white/70">
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <a key={link.hash} href={link.hash}>
               {t[link.name.toLowerCase() as keyof typeof t] || link.name}
             </a>

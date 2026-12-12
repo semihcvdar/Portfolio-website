@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { links } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 import Link from "next/link";
 import clsx from "clsx";
 import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
@@ -14,7 +14,7 @@ export default function Header() {
   const t = useSiteTranslations();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const go = (name: (typeof links)[number]["name"]) => {
+  const go = (name: (typeof navLinks)[number]["name"]) => {
     setActiveSection(name);
     setTimeOfLastClick(Date.now());
     setMenuOpen(false);
@@ -29,7 +29,7 @@ export default function Header() {
 
         <div className="hidden items-center gap-7 lg:flex">
           <nav className="flex items-center gap-7">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.hash}
                 href={link.hash}
@@ -61,7 +61,7 @@ export default function Header() {
         <div className="absolute inset-x-0 top-full px-5 lg:hidden">
         <div className="rounded-2xl border border-black/10 bg-white/95 p-4 shadow-xl backdrop-blur dark:border-white/10 dark:bg-[#16161f]/95">
           <nav className="flex flex-col gap-3">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.hash}
                 href={link.hash}

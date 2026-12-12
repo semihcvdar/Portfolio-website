@@ -70,7 +70,9 @@ export default function Intro() {
           transition={{ delay: 0.05 }}
         >
           <span className="block text-gray-950 dark:text-white">{greeting}</span>
-          <span className="block text-[#00a86b] dark:text-[#00ff99]">{t.introName}</span>
+          <span className="block w-fit text-gray-950 transition-colors duration-200 hover:text-[#00a86b] dark:text-white dark:hover:text-[#00ff99]">
+            {t.introName}
+          </span>
         </motion.h1>
         <motion.div
           className="mt-6 space-y-1 text-base leading-7 text-gray-600 dark:text-white/70"
