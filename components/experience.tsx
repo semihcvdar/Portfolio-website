@@ -42,7 +42,9 @@ export default function Experience() {
               </div>
               <div className="min-w-0 text-left">
                 <h3 className="text-lg font-semibold text-gray-950 dark:text-white">{item.title}</h3>
-                <p className="mt-1 text-sm text-gray-500 dark:text-white/50">{item.location}</p>
+                {item.location ? (
+                  <p className="mt-1 text-sm text-gray-500 dark:text-white/50">{item.location}</p>
+                ) : null}
                 <p className="mt-1 text-sm text-[#00a86b] dark:text-[#00ff99]">{item.date}</p>
                 <p className="mt-3 leading-7 text-gray-700 dark:text-white/75">{item.description}</p>
               </div>

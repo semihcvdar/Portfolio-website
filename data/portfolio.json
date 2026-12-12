@@ -3,6 +3,13 @@
   "experiences": {
     "en": [
       {
+        "title": "IT Assistant Specialist - Seft Engineering",
+        "location": "",
+        "description": "I currently work as an IT Assistant Specialist at Seft Engineering.",
+        "iconKey": "CgWorkAlt",
+        "date": "Dec 2026 - Present"
+      },
+      {
         "title": "Technical Support Intern - IBTECH at QNB Finansbank",
         "location": "Gebze, Kocaeli",
         "description": "I provided technical support to end users for various hardware devices, primarily desktop and laptop computers. I played an active role in the installation, configuration, and deployment of new user computers and peripherals. I supported system management processes by gaining hands-on experience at a foundational level with Cisco networking devices and the Active Directory infrastructure. Additionally, I regularly managed the asset tracking and record-keeping processes for devices in the company’s inventory.",
@@ -25,6 +32,13 @@
       }
     ],
     "tr": [
+      {
+        "title": "BT Uzman Yardımcısı - Seft Engineering",
+        "location": "",
+        "description": "Seft Engineering bünyesinde BT Uzman Yardımcısı olarak görev yapıyorum.",
+        "iconKey": "CgWorkAlt",
+        "date": "Ara 2026 - Günümüz"
+      },
       {
         "title": "Teknik Destek Stajyeri - QNB Finansbank'ta IBTECH",
         "location": "Gebze, Kocaeli",
