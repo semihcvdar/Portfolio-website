@@ -53,7 +53,7 @@ export default function Intro() {
   );
 
   return (
-    <section ref={ref} id="home" className="scroll-mt-28 py-16 lg:py-24">
+    <section ref={ref} id="home" className="scroll-mt-28 pb-16 pt-2 lg:pb-24 lg:pt-4">
       <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
       <div className="order-2 lg:order-1">
         <motion.p

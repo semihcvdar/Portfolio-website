@@ -21,8 +21,8 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-[#f6f7fb]/70 backdrop-blur-md dark:border-white/10 dark:bg-[#0b0a14]/70">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 py-5 sm:px-6">
+    <header className="relative z-50">
+      <div className="flex w-full items-center justify-between gap-6 px-5 py-6 sm:px-9 sm:py-12">
         <a href="#home" className="shrink-0 text-[1.65rem] font-medium tracking-tight text-gray-950 dark:text-white">
           Semih <span className="text-[#00a86b] dark:text-[#00ff99]">.</span>
         </a>

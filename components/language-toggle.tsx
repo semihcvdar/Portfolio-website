@@ -26,7 +26,7 @@ export default function LanguageToggle() {
   return (
     <div className="relative" ref={rootRef}>
       <button
-        className="flex items-center gap-2 rounded-full bg-[#00a86b] py-2 pl-3 pr-3.5 text-sm font-medium text-[#0f0e1a] transition hover:bg-[#00c973] dark:bg-[#00ff99]"
+        className="flex items-center gap-2 rounded-full bg-[#00a86b] py-2.5 pl-4 pr-4 text-base font-medium text-[#0f0e1a] transition hover:bg-[#00c973] dark:bg-[#00ff99]"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="listbox"
