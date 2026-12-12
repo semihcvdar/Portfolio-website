@@ -18,7 +18,8 @@ export type ProjectItemJson = {
 
 export type PortfolioCopy = {
   introTitle?: string;
-  introDescription?: string;
+  introRole?: string;
+  introLocation?: string;
   aboutText1?: string;
   aboutText2?: string;
   aboutText3?: string;

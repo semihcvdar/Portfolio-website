@@ -33,16 +33,6 @@ export default function Intro() {
   const greeting = t.introTitle.replace(/Semih\.?/, "").trim();
   const age = ageInYears(new Date());
 
-  const renderDescription = (text: string) => {
-    const parts = text.split(/\*\*(.*?)\*\*/);
-    return parts.map((part, index) => {
-      if (index % 2 === 1) {
-        return <strong key={index}>{part}</strong>;
-      }
-      return part;
-    });
-  };
-
   const photo = profileRemote ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -82,14 +72,15 @@ export default function Intro() {
           <span className="block text-gray-950 dark:text-white">{greeting}</span>
           <span className="block text-[#00a86b] dark:text-[#00ff99]">Semih.</span>
         </motion.h1>
-        <motion.p
-          className="mt-6 max-w-xl text-base leading-8 text-gray-600 dark:text-white/70"
+        <motion.div
+          className="mt-6 space-y-1 text-base leading-7 text-gray-600 dark:text-white/70"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12 }}
         >
-          {renderDescription(t.introDescription)}
-        </motion.p>
+          <p>{t.introRole}</p>
+          <p>{t.introLocation}</p>
+        </motion.div>
         <motion.div
           className="mt-8 flex flex-wrap items-center gap-3"
           initial={{ opacity: 0, y: 24 }}

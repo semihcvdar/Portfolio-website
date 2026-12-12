@@ -39,7 +39,8 @@ function isProjectItem(v: unknown): v is ProjectItemJson {
 
 const COPY_KEYS = [
   "introTitle",
-  "introDescription",
+  "introRole",
+  "introLocation",
   "aboutText1",
   "aboutText2",
   "aboutText3",
