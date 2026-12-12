@@ -5,12 +5,17 @@ type SectionHeadingProps = {
 };
 
 export default function SectionHeading({ children }: SectionHeadingProps) {
+  const label = typeof children === "string" ? children.trim() : "";
+  const words = label.split(/\s+/).filter(Boolean);
+  const last = words.pop() ?? "";
+  const rest = words.join(" ");
+
   return (
-    <h2 className="mb-8 text-center text-3xl font-semibold">
-      <span className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 bg-clip-text text-transparent dark:from-violet-300 dark:via-fuchsia-300 dark:to-cyan-300">
-        {children}
-      </span>
-      <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400" />
+    <h2 className="mb-8 text-center text-3xl font-medium tracking-tight sm:text-4xl">
+      {rest ? (
+        <span className="text-gray-950 dark:text-white">{rest} </span>
+      ) : null}
+      <span className="text-[#00a86b] dark:text-[#00ff99]">{last || children}</span>
     </h2>
   );
 }

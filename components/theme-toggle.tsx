@@ -8,15 +8,11 @@ export default function ThemeToggle() {
 
   return (
     <button
-      className="theme-toggle fixed bottom-5 right-5 bg-white w-[3rem] h-[3rem] bg-opacity-80 backdrop-blur-[0.5rem] border border-white/40 shadow-2xl rounded-full flex items-center justify-center hover:scale-[1.15] active:scale-105 transition-all dark:bg-gray-950 z-[9999] !important"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-gray-800 transition hover:border-[#00a86b] hover:text-[#00a86b] dark:border-white/15 dark:text-white dark:hover:border-[#00ff99] dark:hover:text-[#00ff99]"
       onClick={toggleTheme}
-      style={{ zIndex: 9999 }}
+      aria-label={theme === "light" ? "Dark mode" : "Light mode"}
     >
-      {theme === "light" ? (
-        <BsSun className="text-gray-950 dark:text-gray-100" />
-      ) : (
-        <BsMoon className="text-gray-950 dark:text-gray-100" />
-      )}
+      {theme === "light" ? <BsMoon /> : <BsSun />}
     </button>
   );
-} 
+}

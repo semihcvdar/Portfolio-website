@@ -11,15 +11,13 @@ import { translations } from '@/lib/translations';
 const fadeInAnimationVariants = {
     initial: {
         opacity: 0,
-        y: 100,
-        scale: 0.8,
+        y: 12,
     },
      animate: (index: number) => ({
         opacity: 1,
         y: 0,
-        scale: 1,
         transition: {
-            delay: 0.05 * index,
+            delay: 0.015 * index,
             duration: 0.6,
             ease: "easeOut"
         },
@@ -37,7 +35,7 @@ export default function Skills() {
     <section 
     ref={ref}
     id="skills"
-     className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40">
+     className="mb-24 scroll-mt-28 text-center">
 
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -51,7 +49,7 @@ export default function Skills() {
             {
               skillsData.map((skill, index) => (
                 <motion.li
-                  className="cursor-pointer rounded-xl border border-violet-200/80 bg-white px-5 py-3 shadow-sm transition hover:border-fuchsia-300 hover:bg-gradient-to-br hover:from-white hover:to-fuchsia-50 hover:shadow-lg hover:shadow-fuchsia-500/20 dark:border-white/15 dark:bg-white/10 dark:text-white/80 dark:hover:border-fuchsia-300/40 dark:hover:from-white/10 dark:hover:to-fuchsia-500/10"
+                  className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm text-gray-700 transition hover:border-[#00a86b] hover:text-[#00a86b] dark:border-white/15 dark:bg-[#14141f] dark:text-white/80 dark:hover:border-[#00ff99] dark:hover:text-[#00ff99]"
                   key={index}
                   variants={fadeInAnimationVariants}
                     initial="initial"

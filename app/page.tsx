@@ -8,7 +8,7 @@ import Contact from "@/components/contact";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center px-4">
+    <main className="mx-auto flex w-full max-w-6xl flex-col px-5">
       <Intro />
       <SectionDivider />
       <About />

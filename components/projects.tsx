@@ -15,7 +15,7 @@ export default function Projects() {
   const projects = data.projects[language];
 
   return (
-    <section ref={ref} id="projects" className="scroll-mt-28 mb-28 min-h-[40vh] max-w-[53rem] mx-auto text-center">
+    <section ref={ref} id="projects" className="mb-24 scroll-mt-28">
       <SectionHeading>{translations[language].projectsTitle}</SectionHeading>
       <div className="flex flex-col gap-8">
         {projects.map((project, index) => (

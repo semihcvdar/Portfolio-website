@@ -46,7 +46,7 @@ export default function Contact() {
     <motion.section 
       id="contact" 
       ref={ref}
-      className="mb-10 w-[min(100%,38rem)] text-center"
+      className="mb-16 w-full text-center"
 
         initial={{
             opacity: 0, 
@@ -75,7 +75,7 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.2 }}
         >
             {t.contactDescription}{" "}
-           <a className="font-semibold text-fuchsia-600 underline decoration-fuchsia-400/70 underline-offset-4 dark:text-fuchsia-300" href="mailto:semih.cvdar@gmail.com">
+           <a className="font-medium text-[#00a86b] underline decoration-[#00a86b]/40 underline-offset-4 dark:text-[#00ff99]" href="mailto:semih.cvdar@gmail.com">
             semih.cvdar@gmail.com</a> {" "}
             {t.contactOr}
         </motion.p>
@@ -86,7 +86,7 @@ export default function Contact() {
                     <motion.form 
                         ref={formRef}
                         key="contact-form"
-                        className="flex flex-col gap-4 rounded-2xl border border-white/70 bg-white/70 p-5 shadow-xl shadow-violet-500/10 backdrop-blur-sm dark:border-white/10 dark:bg-white/5 sm:p-6"
+                        className="mx-auto flex w-full max-w-xl flex-col gap-4 rounded-3xl border border-black/10 bg-white/80 p-5 text-left dark:border-white/10 dark:bg-[#14141f] sm:p-6"
                         variants={formVariants}
                         initial="initial"
                         animate="animate"
@@ -130,7 +130,7 @@ export default function Contact() {
                         }}
                     >
                         <motion.input 
-                            className="h-14 rounded-lg borderBlack bg-white px-4 dark:bg-white/10 dark:text-white dark:placeholder:text-white/60"
+                            className="h-14 rounded-xl border border-black/10 bg-white px-4 outline-none focus:border-[#00a86b] dark:border-white/15 dark:bg-[#0f0e1a] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#00ff99]"
                             name="senderEmail"
                             type="email"
                             required
@@ -140,7 +140,7 @@ export default function Contact() {
                             custom={0}
                         />
                         <motion.textarea 
-                            className="my-3 h-52 rounded-lg borderBlack bg-white p-4 dark:bg-white/10 dark:text-white dark:placeholder:text-white/60"
+                            className="my-1 h-52 rounded-xl border border-black/10 bg-white p-4 outline-none focus:border-[#00a86b] dark:border-white/15 dark:bg-[#0f0e1a] dark:text-white dark:placeholder:text-white/40 dark:focus:border-[#00ff99]"
                             name="message"
                             placeholder={t.messagePlaceholder}
                             required

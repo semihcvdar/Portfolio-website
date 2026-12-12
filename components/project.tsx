@@ -1,8 +1,6 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
 
 type ProjectProps = {
   title: string;
@@ -12,64 +10,56 @@ type ProjectProps = {
   link: string;
 };
 
-const imgClassName =
-  "absolute top-8 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl transition group-hover:scale-[1.04] group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:rotate-2 group-even:group-hover:translate-x-3 group-even:group-hover:translate-y-3 group-even:group-hover:rotate-2 group-even:-right-[initial] group-even:-left-40 z-0 object-cover h-auto max-h-[20rem] sm:max-h-none";
-
 export default function Project({ title, description, tags, imageUrl, link }: ProjectProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0 1", "1.33 1"],
-  });
-
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
   const isRemote = /^https?:\/\//i.test(imageUrl);
   const hasLink = link.trim().length > 0;
 
-  const inner = (
-    <motion.div
-      ref={ref}
-      style={{
-        scale: scaleProgress,
-        opacity: opacityProgress,
-      }}
-    >
-      <section
-        className="group relative mb-3 max-w-[50rem] overflow-hidden rounded-lg border border-black/5 bg-gray-100 shadow-lg shadow-violet-500/10 even:pl-8 hover:bg-gray-200 sm:mb-8 sm:min-h-[22rem] sm:pr-8 last:mb-0 before:absolute before:inset-x-0 before:top-0 before:z-20 before:h-1 before:bg-gradient-to-r before:from-violet-500 before:via-fuchsia-500 before:to-cyan-400 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20"
-      >
-        <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[65%] flex flex-col h-full group-even:ml-[18rem] relative z-10 text-left">
-          <h3 className="text-2xl font-semibold dark:text-white text-left">{title}</h3>
-          <p className="mt-2 leading-relaxed text-gray-700 whitespace-pre-line dark:text-white/80 text-left">{description}</p>
-          <ul className="flex flex-wrap mt-6 gap-2 sm:mt-5">
-            {tags.map((tag, index) => (
-              <li
-                className="bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white rounded-full dark:bg-white/[0.7] dark:text-black"
-                key={index}
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        </div>
-
+  const card = (
+    <article className="group overflow-hidden rounded-3xl border border-black/10 bg-white text-left transition hover:border-[#00a86b] dark:border-white/10 dark:bg-[#14141f] dark:hover:border-[#00ff99]/70">
+      <div className="overflow-hidden border-b border-black/5 bg-black/5 dark:border-white/10 dark:bg-black/20">
         {isRemote ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt={title} className={imgClassName} />
+          <img src={imageUrl} alt={title} className="h-56 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
         ) : (
-          <Image src={imageUrl} alt={title} quality={95} width={452} height={300} className={imgClassName} />
+          <Image
+            src={imageUrl}
+            alt={title}
+            quality={95}
+            width={900}
+            height={520}
+            className="h-56 w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
         )}
-      </section>
-    </motion.div>
+      </div>
+      <div className="p-6">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl font-semibold text-gray-950 dark:text-white">{title}</h3>
+          {hasLink ? (
+            <span className="shrink-0 text-sm text-[#00a86b] dark:text-[#00ff99]">Site ↗</span>
+          ) : null}
+        </div>
+        <p className="mt-3 whitespace-pre-line leading-7 text-gray-600 dark:text-white/70">{description}</p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-black/10 px-3 py-1 text-xs uppercase tracking-wide text-gray-600 dark:border-white/15 dark:text-white/70"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 
   if (hasLink) {
     return (
-      <a href={link} target="_blank" rel="noopener noreferrer">
-        {inner}
+      <a href={link} target="_blank" rel="noopener noreferrer" className="block">
+        {card}
       </a>
     );
   }
 
-  return <div className="block cursor-default">{inner}</div>;
+  return card;
 }

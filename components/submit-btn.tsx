@@ -12,11 +12,10 @@ export default function SubmitBtn() {
       type="submit"
       disabled={pending}
       className={`group flex items-center justify-center gap-2
-        h-[3rem] w-[8rem] rounded-full text-white
-        bg-fuchsia-600 bg-gradient-to-r from-violet-600 to-fuchsia-600 shadow-lg shadow-fuchsia-500/30
-        transition-all outline-none
-        focus:scale-110 hover:scale-110 hover:shadow-fuchsia-500/50 active:scale-105
-        disabled:scale-100 disabled:bg-opacity-60 disabled:cursor-not-allowed`}
+        h-12 rounded-full border border-[#00a86b] bg-[#00a86b] px-6 text-sm text-[#0f0e1a]
+        transition hover:bg-transparent hover:text-[#00a86b]
+        disabled:cursor-not-allowed disabled:opacity-60
+        dark:border-[#00ff99] dark:bg-[#00ff99] dark:hover:bg-transparent dark:hover:text-[#00ff99]`}
     >
       {pending ? (
         <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />

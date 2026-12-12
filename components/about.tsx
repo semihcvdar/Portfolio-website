@@ -9,77 +9,25 @@ import { useSiteTranslations } from "@/lib/use-site-translations";
 export default function About() {
   const { ref } = useSectionInView("About");
   const t = useSiteTranslations();
-
-  const textVariants = {
-    initial: { opacity: 0, y: 20 },
-    animate: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
+  const paragraphs = [t.aboutText1, t.aboutText2, t.aboutText3, t.aboutText4];
 
   return (
     <motion.section
       ref={ref}
-      className="mb-28 max-w-[45rem] text-center leading-7 sm:mb-40 scroll-mt-28"
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.175 }}
+      className="mb-24 scroll-mt-28"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       id="about"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <SectionHeading>{t.aboutTitle}</SectionHeading>
-      </motion.div>
-
-      <motion.p 
-        className="mb-3"
-        variants={textVariants}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-      >
-        {t.aboutText1}
-      </motion.p>
-
-      <motion.p 
-        className="mb-3"
-        variants={textVariants}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
-      >
-        {t.aboutText2}
-      </motion.p>
-
-      <motion.p
-        className="mb-3"
-        variants={textVariants}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-        transition={{ delay: 0.4 }}
-      >
-        {t.aboutText3}
-      </motion.p>
-
-      <motion.p
-        variants={textVariants}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-        transition={{ delay: 0.6 }}
-      >
-        {t.aboutText4}
-      </motion.p>
+      <SectionHeading>{t.aboutTitle}</SectionHeading>
+      <div className="mx-auto max-w-3xl rounded-3xl border border-black/10 bg-white/80 p-6 leading-8 text-gray-700 shadow-sm dark:border-white/10 dark:bg-[#14141f] dark:text-white/75 sm:p-8">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)} className="mb-4 last:mb-0">
+            {paragraph}
+          </p>
+        ))}
+      </div>
     </motion.section>
   );
 }

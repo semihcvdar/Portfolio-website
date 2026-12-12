@@ -7,11 +7,10 @@ export default function LanguageToggle() {
 
   return (
     <button
-      className="language-toggle fixed bottom-5 left-5 bg-white w-[3rem] h-[3rem] bg-opacity-80 backdrop-blur-[0.5rem] border border-white/40 shadow-2xl rounded-full flex items-center justify-center hover:scale-[1.15] active:scale-105 transition-all dark:bg-gray-950 font-semibold text-sm z-[9999] sm:bottom-auto sm:left-auto sm:top-5 sm:right-5"
+      className="flex h-10 items-center rounded-full bg-[#00a86b] px-4 text-sm font-medium text-[#0f0e1a] transition hover:bg-[#00c973] dark:bg-[#00ff99]"
       onClick={toggleLanguage}
-      style={{ zIndex: 9999 }}
     >
       {language === "en" ? "TR" : "EN"}
     </button>
   );
-} 
+}

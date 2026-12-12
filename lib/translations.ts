@@ -9,6 +9,7 @@ export const translations = {
     contact: "Contact",
 
     // Intro Section
+    roleLabel: "IT Support & Software",
     introTitle: "Hi, I'm Semih.",
     introDescription: "I work on full-stack projects to improve myself in software development and IT. While gaining experience in both frontend and backend development, I also focus on understanding system architectures, basic networking concepts, and technical support processes. By analyzing application performance and system efficiency, I continuously develop my problem-solving and technical analysis skills.",
 
@@ -51,6 +52,7 @@ export const translations = {
     contact: "İletişim",
 
     // Intro Section
+    roleLabel: "BT Destek ve Yazılım",
     introTitle: "Merhaba, ben Semih.",
     introDescription: "Yazılım geliştirme ve bilişim alanlarında kendimi geliştirmek amacıyla full-stack projelerde çalışıyorum. Hem ön uç hem de arka uç geliştirme alanlarında deneyim kazanırken, aynı zamanda sistem mimarilerini, temel ağ kavramlarını ve teknik destek süreçlerini anlamaya da odaklanıyorum. Uygulama performansını ve sistem verimliliğini analiz ederek, problem çözme ve teknik analiz becerilerimi sürekli olarak geliştiriyorum.",
     contactMe: "Benimle iletişime geçin",

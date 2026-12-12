@@ -5,7 +5,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { FaGithubSquare } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { useSiteTranslations } from "@/lib/use-site-translations";
@@ -14,13 +14,13 @@ import { DEFAULT_PROFILE_IMAGE_URL } from "@/lib/default-profile-image";
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.5);
-  const {setActiveSection, setTimeOfLastClick} = useActiveSectionContext();
+  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
   const t = useSiteTranslations();
   const { data } = usePortfolio();
   const profileSrc = data.profileImageUrl?.trim() || DEFAULT_PROFILE_IMAGE_URL;
   const profileRemote = /^https?:\/\//i.test(profileSrc);
+  const greeting = t.introTitle.replace(/Semih\.?/, "").trim();
 
-  // DevOps kelimelerini kalın yapmak için fonksiyon
   const renderDescription = (text: string) => {
     const parts = text.split(/\*\*(.*?)\*\*/);
     return parts.map((part, index) => {
@@ -31,139 +31,76 @@ export default function Intro() {
     });
   };
 
-  const buttonVariants = {
-    initial: { opacity: 0, y: 20, scale: 0.9 },
-    animate: (index: number) => ({
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        delay: 0.1 * index,
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    }),
-    hover: {
-      scale: 1.05,
-      transition: { duration: 0.2 }
-    }
-  };
+  const photo = profileRemote ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={profileSrc}
+      alt={t.introTitle}
+      className="h-full w-full rounded-full object-cover"
+    />
+  ) : (
+    <Image
+      src={profileSrc}
+      alt={t.introTitle}
+      width={420}
+      height={420}
+      quality={95}
+      priority
+      className="h-full w-full rounded-full object-cover"
+    />
+  );
 
   return (
     <section
       ref={ref}
       id="home"
-      className="mb-28 max-w-[70rem] text-center sm:mb-0 scroll-mt-[100rem]"
+      className="grid scroll-mt-28 items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24"
     >
-      <div className="flex items-center justify-center">
-        <div className="relative">
-          <div className="absolute -inset-3 -z-10 rounded-full bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-cyan-400 opacity-70 blur-2xl" />
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              type: "spring",
-              stiffness: 125,
-              duration: 0.7,
-            }}
-            className="rounded-full bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-cyan-400 p-[3px] shadow-xl shadow-fuchsia-500/30"
-          >
-            {profileRemote ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={profileSrc}
-                alt={t.introTitle}
-                width={192}
-                height={192}
-                className="h-32 w-32 rounded-full object-cover border-[0.2rem] border-white dark:border-gray-900 sm:h-36 sm:w-36"
-              />
-            ) : (
-              <Image
-                src={profileSrc}
-                alt={t.introTitle}
-                width={192}
-                height={192}
-                quality={95}
-                priority
-                className="h-32 w-32 rounded-full object-cover border-[0.2rem] border-white dark:border-gray-900 sm:h-36 sm:w-36"
-              />
-            )}
-          </motion.div>
-
-          <motion.span
-            className="absolute bottom-0 right-0 text-4xl"
-            initial={{ opacity: 0, scale: 0, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 125,
-              delay: 0.2,
-              duration: 0.7,
-            }}
-          >
-            👋
-          </motion.span>
-        </div>
-      </div>
-
-      <motion.div
-        className="mb-10 mt-6 px-4 max-w-[46rem] mx-auto"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ 
-          duration: 0.8,
-          ease: "easeOut"
-        }}
-      >
-        <h1 className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-6xl dark:from-violet-300 dark:via-fuchsia-300 dark:to-cyan-300">
-          {t.introTitle}
-        </h1>
-        <p className="mt-5 text-lg font-medium !leading-[1.7] text-gray-700 sm:text-xl dark:text-white/80">
+      <div className="order-2 lg:order-1">
+        <motion.p
+          className="mb-4 text-sm text-gray-600 dark:text-white/70"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          {t.roleLabel}
+        </motion.p>
+        <motion.h1
+          className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 }}
+        >
+          <span className="block text-gray-950 dark:text-white">{greeting}</span>
+          <span className="block text-[#00a86b] dark:text-[#00ff99]">Semih.</span>
+        </motion.h1>
+        <motion.p
+          className="mt-6 max-w-xl text-base leading-8 text-gray-600 dark:text-white/70"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12 }}
+        >
           {renderDescription(t.introDescription)}
-        </p>
-      </motion.div>
-
-      <motion.div
-        className="flex w-full max-w-md flex-col items-center justify-center gap-3 px-4 text-base font-medium sm:max-w-none sm:flex-row"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ 
-          delay: 0.1,
-          duration: 0.8,
-          ease: "easeOut"
-        }}
-      >
+        </motion.p>
         <motion.div
-          className="w-full sm:w-auto"
-          variants={buttonVariants}
-          initial="initial"
-          animate="animate"
-          whileHover="hover"
-          custom={0}
+          className="mt-8 flex flex-wrap items-center gap-3"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.18 }}
         >
           <Link
             href="#contact"
-            className="group flex w-full items-center justify-center gap-2 rounded-full bg-fuchsia-600 bg-gradient-to-r from-violet-600 to-fuchsia-600 px-7 py-3 text-white shadow-lg shadow-fuchsia-500/30 outline-none transition hover:scale-105 hover:shadow-fuchsia-500/50 focus:scale-105 active:scale-100 sm:w-auto"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#00a86b] px-5 py-2.5 text-sm text-[#00a86b] transition hover:bg-[#00a86b] hover:text-[#0f0e1a] dark:border-[#00ff99] dark:text-[#00ff99] dark:hover:bg-[#00ff99]"
             onClick={() => {
               setActiveSection("Contact");
               setTimeOfLastClick(Date.now());
             }}
           >
-            {t.contactMe}{" "}
-            <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
+            {t.contactMe}
+            <BsArrowRight className="transition group-hover:translate-x-1" />
           </Link>
-        </motion.div>
-
-        <div className="flex items-center gap-2">
-        <motion.div
-          variants={buttonVariants}
-          initial="initial"
-          animate="animate"
-          whileHover="hover"
-          custom={1}
-        >
+          <div className="flex shrink-0 items-center gap-3">
           <a
-            className="flex h-12 w-12 items-center justify-center rounded-full borderBlack bg-white text-[#0a66c2] transition hover:scale-[1.15] hover:text-[#004182] focus:scale-[1.15] active:scale-105 cursor-pointer dark:bg-white/10 dark:text-sky-300 dark:hover:text-sky-200"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#00a86b] text-[#00a86b] transition hover:bg-[#00a86b] hover:text-[#0f0e1a] dark:border-[#00ff99] dark:text-[#00ff99] dark:hover:bg-[#00ff99]"
             href="https://www.linkedin.com/in/semihcvdr/"
             target="_blank"
             rel="noopener noreferrer"
@@ -171,25 +108,31 @@ export default function Intro() {
           >
             <BsLinkedin />
           </a>
-        </motion.div>
-
-        <motion.div
-          variants={buttonVariants}
-          initial="initial"
-          animate="animate"
-          whileHover="hover"
-          custom={2}
-        >
           <a
-            className="flex h-12 w-12 items-center justify-center rounded-full borderBlack bg-white text-[1.35rem] text-gray-800 transition hover:scale-[1.15] hover:text-gray-950 focus:scale-[1.15] active:scale-105 cursor-pointer dark:bg-white/10 dark:text-white/90 dark:hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#00a86b] text-[#00a86b] transition hover:bg-[#00a86b] hover:text-[#0f0e1a] dark:border-[#00ff99] dark:text-[#00ff99] dark:hover:bg-[#00ff99]"
             href="https://github.com/semihcvdar"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
           >
-            <FaGithubSquare />
+            <FaGithub />
           </a>
+          </div>
         </motion.div>
+      </div>
+
+      <motion.div
+        className="order-1 flex justify-center lg:order-2"
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="relative h-64 w-64 sm:h-80 sm:w-80">
+          <div className="absolute inset-0 rounded-full border border-[#00a86b]/40 dark:border-[#00ff99]/30" />
+          <div className="absolute inset-[-10px] animate-[spin_22s_linear_infinite] rounded-full border-2 border-dashed border-[#00a86b] dark:border-[#00ff99]" />
+          <div className="absolute inset-3 overflow-hidden rounded-full border-4 border-[#f6f7fb] dark:border-[#0f0e1a]">
+            {photo}
+          </div>
         </div>
       </motion.div>
     </section>
